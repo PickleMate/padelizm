@@ -4,215 +4,320 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F6F2E9">
-  <meta name="description" content="Padelizm: ekipman rehberleri, kort keşfi, oyuncu deneyimleri ve interaktif mini oyunlarla yeni nesil padel kültürü. Çok yakında.">
+  <meta name="description" content="Padelizm: ekipman rehberleri, kort keşfi, oyuncu hikâyeleri ve interaktif mini oyunlarla yeni nesil padel kültürü.">
   <title>Padelizm — Kortun Ritmi, Padel Tutkusu.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ivory: #F6F2E9;
-      --charcoal: #25231F;
-      --orange: #E7652B;
-      --taupe: #B8AA98;
-      --sand: #EFE4D8;
-      --muted: #777168;
-      --line: rgba(37,35,31,.12);
-      --serif: Georgia, "Times New Roman", serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--ivory);
-      color: var(--charcoal);
-      font-family: Inter, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    .page { overflow: hidden; }
-    .shell { width: min(1160px, calc(100% - 64px)); margin: 0 auto; }
-    .topbar {
-      height: 94px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font: 900 28px/1 Manrope,sans-serif; letter-spacing: .13em; }
-    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--orange); display: inline-block; }
-    .status {
-      display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(231,101,43,.28);
-      border-radius: 999px; padding: 11px 18px; color: #B94E20; background: rgba(231,101,43,.07);
-      font-size: 12px; font-weight: 700; letter-spacing: .035em;
-    }
-    .status i { width: 7px; height: 7px; background: var(--orange); border-radius: 50%; box-shadow: 0 0 0 5px rgba(231,101,43,.10); }
-    .hero {
-      min-height: 660px; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center;
-      gap: 44px; padding: 72px 0 82px;
-    }
-    .eyebrow { color: var(--orange); font-size: 12px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
-    h1 {
-      font: 900 clamp(48px, 6.2vw, 82px)/.99 Manrope,sans-serif; letter-spacing: -.075em;
-      margin: 27px 0 25px; max-width: 660px;
-    }
-    h1 .accent { color: var(--orange); position: relative; white-space: nowrap; }
-    h1 .accent:after {
-      content: ""; position: absolute; left: 2px; right: 0; height: 7px; bottom: -12px;
-      background: rgba(231,101,43,.24); border-radius: 10px;
-    }
-    .intro { color: #625D55; font-size: 17px; line-height: 1.9; max-width: 520px; margin: 35px 0 30px; }
-    .hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px;
-      border-radius: 3px; padding: 0 22px; background: var(--orange); color: white;
-      font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
-      transition: transform .2s, background .2s;
-    }
-    .button:hover { transform: translateY(-2px); background: #D95720; }
-    .quiet-link { color: var(--muted); font-size: 13px; font-weight: 600; }
-    .quiet-link span { color: var(--orange); margin-left: 6px; }
-    
-    /* GÖRSEL ALANI GÜNCELLEMESİ (Sadece CSS çizim kodları çıkarıldı, çerçeve ve yerleşim aynı bırakıldı) */
-    .visual-wrap { position: relative; min-height: 470px; display: flex; align-items: center; justify-content: center; }
-    .hero-image-container {
-      position: relative; width: 100%; aspect-ratio: 1.02 / 1; max-height: 500px; overflow: hidden;
-      border-radius: 4px; box-shadow: 0 28px 70px rgba(55,45,32,.16);
-      background: var(--sand);
-    }
-    .hero-image-container img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    
-    .visual-label {
-      position: absolute; left: -22px; bottom: 34px; padding: 18px 22px; background: var(--ivory);
-      box-shadow: 0 12px 35px rgba(37,35,31,.10); max-width: 210px; z-index: 2;
-    }
-    .visual-label strong { display:block; font: 800 12px Manrope,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
-    .visual-label span { display:block; margin-top:7px; color:var(--muted); font-size:11px; line-height:1.6; }
-    
-    .section-rule { border-top: 1px solid var(--line); }
-    .intro-strip { padding: 28px 0; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .intro-strip p { margin:0; color:var(--muted); font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; }
-    .intro-strip b { color:var(--orange); font: 800 12px Manrope,sans-serif; letter-spacing:.08em; }
-    .features { padding: 86px 0 100px; }
-    .section-head { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:34px; }
-    .section-head h2 { margin:13px 0 0; font:800 clamp(30px,4vw,46px)/1.1 Manrope,sans-serif; letter-spacing:-.055em; }
-    .section-head p { max-width:350px; color:var(--muted); font-size:13px; line-height:1.8; margin:0; }
-    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-    .card { background:var(--sand); min-height:225px; padding:25px 22px; position:relative; display:flex; flex-direction:column; justify-content:space-between; }
-    .card-no { color:var(--orange); font:800 11px Manrope,sans-serif; letter-spacing:.12em; }
-    .card h3 { font:800 20px/1.2 Manrope,sans-serif; letter-spacing:-.04em; margin:0 0 10px; }
-    .card p { color:#71695F; font-size:12px; line-height:1.7; margin:0; }
-    .card-mark { position:absolute; right:20px; top:18px; color:rgba(37,35,31,.18); font:italic 34px var(--serif); }
-    .manifesto { background:var(--charcoal); color:var(--ivory); padding:74px 0; }
-    .manifesto-inner { display:flex; align-items:center; justify-content:space-between; gap:30px; }
-    .manifesto blockquote { margin:0; max-width:700px; font:700 clamp(25px,3.5vw,40px)/1.25 Manrope,sans-serif; letter-spacing:-.045em; }
-    .manifesto blockquote span { color:var(--orange); }
-    .manifesto small { color:#B8AA98; font-size:10px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; white-space:nowrap; }
-    footer { padding:30px 0; }
-    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; }
-    .footer-brand { font:900 16px Manrope,sans-serif; letter-spacing:.14em; }
-    .footer-brand i { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--orange); margin-right:7px; vertical-align:3px; }
-    footer p { margin:0; color:var(--muted); font-size:11px; }
-    
-    @media (max-width: 850px) {
-      .hero { grid-template-columns:1fr; gap:28px; padding:64px 0 60px; }
-      .visual-wrap { min-height:0; }
-      .hero-image-container { max-width:570px; }
-      .visual-label { left:-8px; bottom:20px; }
-      .cards { grid-template-columns:repeat(2,1fr); }
-      .manifesto-inner { display:block; }
-      .manifesto small { display:block; margin-top:25px; }
-    }
-    @media (max-width: 560px) {
-      .shell { width:min(100% - 38px, 1160px); }
-      .topbar { height:76px; }
-      .brand { font-size:21px; gap:9px; }
-      .brand-dot { width:9px; height:9px; }
-      .status { padding:9px 11px; font-size:10px; gap:8px; }
-      .hero { padding:55px 0 52px; }
-      h1 { font-size:clamp(46px, 13vw, 66px); margin-top:22px; }
-      .intro { font-size:14px; line-height:1.8; margin-top:30px; }
-      .visual-wrap { margin:0 4px; }
-      .visual-label { padding:13px 15px; max-width:175px; }
-      .visual-label strong { font-size:10px; }
-      .visual-label span { font-size:10px; }
-      .intro-strip { align-items:flex-start; flex-direction:column; padding:22px 0; }
-      .features { padding:62px 0 70px; }
-      .section-head { display:block; }
-      .section-head p { margin-top:16px; }
-      .cards { gap:9px; }
-      .card { min-height:205px; padding:19px 16px; }
-      .card h3 { font-size:17px; }
-      .card p { font-size:11px; }
-      .manifesto { padding:55px 0; }
-      .footer-inner { align-items:flex-start; flex-direction:column; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="page">
-  <header class="shell topbar">
-    <a class="brand" href="#" aria-label="Padelizm ana sayfa"><span class="brand-dot"></span>PADELİZM</a>
-    <div class="status"><i></i> ÇOK YAKINDA YAYINDA</div>
-  </header>
 
-  <main>
-    <section class="shell hero">
-      <div>
-        <div class="eyebrow">Raket sporu &amp; kort kültürü</div>
-        <h1>Kortun Ritmi,<br><span class="accent">Padel</span> Tutkusu.</h1>
-        <p class="intro">Ekipman rehberleri, kort keşifleri, oyuncu deneyimleri ve interaktif mini oyunlarla yeni nesil padel kültürüyle tanış.</p>
-        <div class="hero-actions">
-          <a class="button" href="#kesfet">PADELİZM'İ KEŞFET <span aria-hidden="true">↗</span></a>
-          <a class="quiet-link" href="#yakinda">Neler geliyor? <span>↓</span></a>
-        </div>
-      </div>
-      
-      <!-- FOTOĞRAF ALANI (Fotoğrafın isimlendirmesi birebir eşleştirilmiştir) -->
-      <div class="visual-wrap" aria-label="Modern padel kortunda raket ve top">
-        <div class="hero-image-container">
-          <img src="padel-hero.jpg" alt="Gün batımı ışığında padel kortunda delikli raket ve top">
-        </div>
-        <div class="visual-label">
-          <strong>THE PADEL CULTURE</strong>
-          <span>Oyunun ötesinde. Kortun içinde, kültürün parçası.</span>
-        </div>
-      </div>
-    </section>
+<!-- ============ HEADER ============ -->
+<header class="header" id="top">
+  <div class="shell header__inner">
+    <a href="#top" class="brand" aria-label="Padelizm ana sayfa"><span class="brand__dot"></span>PADELİZM</a>
 
-    <div class="section-rule">
-      <div class="shell intro-strip">
-        <p>Oyunu tanı. Kortu keşfet. Kültürün parçası ol.</p>
-        <b>EST. 2026&nbsp; / &nbsp;PADELİZM</b>
-      </div>
+    <nav class="nav" id="nav" aria-label="Ana menü">
+      <a href="#ekipman">Ekipman</a>
+      <a href="#kortlar">Kortlar</a>
+      <a href="#hikayeler">Hikâyeler</a>
+      <a href="#oyunlar">Oyunlar</a>
+      <a href="#bulten" class="button button--sm nav__cta">Bültene Katıl</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="shell hero">
+  <div class="hero__copy">
+    <div class="eyebrow">Raket sporu &amp; kort kültürü</div>
+    <h1>Kortun Ritmi,<br><span class="accent">Padel</span> Tutkusu.</h1>
+    <p class="intro">Ekipman rehberleri, kort keşifleri, oyuncu deneyimleri ve interaktif mini oyunlarla yeni nesil padel kültürüyle tanış.</p>
+    <div class="hero__actions">
+      <a class="button" href="#ekipman">Padelizm'i Keşfet <span aria-hidden="true">↗</span></a>
+      <a class="quiet-link" href="#oyunlar">Bir oyun oyna <span>↓</span></a>
     </div>
+  </div>
 
-    <section class="shell features" id="kesfet">
-      <div class="section-head">
-        <div><div class="eyebrow">Padel dünyasına açılan kapı</div><h2>Oyunun her yönü,<br>tek bir yerde.</h2></div>
-        <p>Padel'e yeni başlayanlardan kortun müdavimlerine kadar, merak ettiğin her şey için yeni bir buluşma noktası.</p>
-      </div>
-      <div class="cards" id="yakinda">
-        <article class="card"><span class="card-no">01 / GEAR</span><span class="card-mark">↗</span><div><h3>Ekipman Rehberleri</h3><p>Raketler, ayakkabılar ve doğru ekipmanı seçmene yardımcı olacak incelemeler.</p></div></article>
-        <article class="card"><span class="card-no">02 / COURTS</span><span class="card-mark">↗</span><div><h3>Kort Keşfi</h3><p>Yeni kortlar, mekân notları ve oyun deneyimleri. Bir sonraki maçın burada başlasın.</p></div></article>
-        <article class="card"><span class="card-no">03 / STORIES</span><span class="card-mark">↗</span><div><h3>Oyuncu Hikâyeleri</h3><p>Oyunculardan deneyimler, ipuçları ve padel topluluğundan gerçek hikâyeler.</p></div></article>
-        <article class="card"><span class="card-no">04 / PLAY</span><span class="card-mark">↗</span><div><h3>Mini Web Oyunları</h3><p>Tarayıcında oynayabileceğin küçük meydan okumalarla oyuna ara verme.</p></div></article>
-      </div>
-    </section>
-
-    <section class="manifesto">
-      <div class="shell manifesto-inner">
-        <blockquote>Bu sadece bir oyun değil.<br><span>Bu, kortta başlayan bir kültür.</span></blockquote>
-        <small>PADELİZM — THE PADEL CULTURE</small>
-      </div>
-    </section>
-  </main>
-
-  <footer class="shell">
-    <div class="footer-inner">
-      <div class="footer-brand"><i></i>PADELİZM</div>
-      <p>© 2026 Padelizm. Kortun ritmini yakala.</p>
+  <div class="visual">
+    <div class="visual__img">
+      <img src="padel-hero.jpg" alt="Gün batımı ışığında padel kortunda delikli raket ve top">
     </div>
-  </footer>
+    <div class="visual__label">
+      <strong>Padel Kültürü</strong>
+      <span>Oyunun ötesinde. Kortun içinde, kültürün parçası.</span>
+    </div>
+  </div>
+</section>
+
+<div class="rule">
+  <div class="shell strip">
+    <p>Oyunu tanı. Kortu keşfet. Kültürün parçası ol.</p>
+    <b>KURULUŞ 2026&nbsp; / &nbsp;PADELİZM</b>
+  </div>
 </div>
+
+<!-- ============ PILLARS ============ -->
+<section class="shell section">
+  <div class="head">
+    <div><div class="eyebrow">Padel dünyasına açılan kapı</div><h2>Oyunun her yönü,<br>tek bir yerde.</h2></div>
+    <p>Padel'e yeni başlayanlardan kortun müdavimlerine kadar, merak ettiğin her şey için yeni bir buluşma noktası.</p>
+  </div>
+  <div class="pillars">
+    <a class="pillar" href="#ekipman"><span class="no">01 / EKİPMAN</span><span class="mark">↗</span><div><h3>Ekipman Rehberleri</h3><p>Raketler, ayakkabılar ve doğru ekipmanı seçmene yardımcı olacak incelemeler.</p></div></a>
+    <a class="pillar" href="#kortlar"><span class="no">02 / KORTLAR</span><span class="mark">↗</span><div><h3>Kort Keşfi</h3><p>Şehrindeki padel kulüpleri; adres, çalışma saatleri ve yol tarifiyle. Bir sonraki maçın burada başlasın.</p></div></a>
+    <a class="pillar" href="#hikayeler"><span class="no">03 / HİKÂYELER</span><span class="mark">↗</span><div><h3>Oyuncu Hikâyeleri</h3><p>Oyunculardan deneyimler, ipuçları ve padel topluluğundan gerçek hikâyeler.</p></div></a>
+    <a class="pillar" href="#oyunlar"><span class="no">04 / OYUN</span><span class="mark">↗</span><div><h3>Mini Web Oyunları</h3><p>Tarayıcında oynayabileceğin küçük meydan okumalarla oyuna ara ver.</p></div></a>
+  </div>
+</section>
+
+<!-- ============ GEAR ============ -->
+<section class="section section--sand" id="ekipman">
+  <div class="shell">
+    <div class="head">
+      <div><div class="eyebrow">01 / Ekipman</div><h2>Doğru raket,<br>doğru oyun.</h2></div>
+      <p>Üç soruya cevap ver, oyun tarzına uyan raket şeklini bulalım. Ardından rehberlerimize göz at.</p>
+    </div>
+
+    <div class="finder" id="finder">
+      <div class="finder__steps">
+        <div class="finder__progress"><i id="finderBar"></i></div>
+
+        <div class="q is-active" data-q="0">
+          <span class="q__no">Soru 1 / 3</span>
+          <h3>Padel'de seviyen ne?</h3>
+          <div class="opts">
+            <button data-v="round">Yeni başladım</button>
+            <button data-v="tear">Düzenli oynuyorum</button>
+            <button data-v="diamond">Turnuva oynuyorum</button>
+          </div>
+        </div>
+        <div class="q" data-q="1">
+          <span class="q__no">Soru 2 / 3</span>
+          <h3>Kortta nasıl oynarsın?</h3>
+          <div class="opts">
+            <button data-v="round">Savunma, uzun ralliler</button>
+            <button data-v="tear">Her iki tarafı da severim</button>
+            <button data-v="diamond">File önü, smaç</button>
+          </div>
+        </div>
+        <div class="q" data-q="2">
+          <span class="q__no">Soru 3 / 3</span>
+          <h3>Raketten önceliğin ne?</h3>
+          <div class="opts">
+            <button data-v="round">Kontrol &amp; konfor</button>
+            <button data-v="tear">Denge</button>
+            <button data-v="diamond">Maksimum güç</button>
+          </div>
+        </div>
+
+        <div class="result" id="finderResult" hidden>
+          <span class="q__no">Sonuç</span>
+          <div class="result__body">
+            <svg class="result__shape" id="resultShape" viewBox="0 0 120 170" aria-hidden="true"></svg>
+            <div>
+              <h3 id="resultTitle"></h3>
+              <p id="resultText"></p>
+              <ul class="specs" id="resultSpecs"></ul>
+              <button class="quiet-link" id="finderReset">Testi tekrarla <span>↺</span></button>
+            </div>
+          </div>
+          <div class="picks">
+            <h4>Bu şekle uygun popüler modeller</h4>
+            <div class="picks__list" id="resultPicks"></div>
+            <p class="picks__note">Markalar modellerini her yıl yeni sürümle yeniler; satın almadan önce güncel sürümü, ağırlığı ve sertliği kontrol et.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <span class="toolbar__label">Rehberler</span>
+      <div class="chips" id="gearFilter">
+        <button class="chip is-active" data-f="all">Tümü</button>
+        <button class="chip" data-f="raket">Raket</button>
+        <button class="chip" data-f="ayakkabi">Ayakkabı</button>
+        <button class="chip" data-f="top">Top</button>
+        <button class="chip" data-f="aksesuar">Aksesuar</button>
+      </div>
+    </div>
+
+    <div class="articles" id="gearList">
+      <a class="article" data-cat="raket" href="rehberler/raket-sekilleri/">
+        <div class="article__thumb"><img src="images/rehberler/raket-sekilleri.webp" alt="Mavi kortta fileye yaslanmış iki padel raketi ve önlerinde bir top" width="1200" height="675" loading="lazy" decoding="async"><span>Raket</span></div>
+        <div class="article__body"><h3>Yuvarlak, damla, elmas: Raket şekilleri ne anlatır?</h3><p>Denge noktası ve tatlı bölge oyununu nasıl değiştirir?</p><small>7 dk okuma</small></div>
+      </a>
+      <a class="article" data-cat="raket" href="rehberler/raket-cekirdegi/">
+        <div class="article__thumb"><img src="images/rehberler/eva-kopuk.webp" alt="Kort çitine asılmış bir padel raketinin delikli yüzeyine yakın çekim" width="1200" height="675" loading="lazy" decoding="async"><span>Raket</span></div>
+        <div class="article__body"><h3>EVA mı, köpük mü? Raket çekirdeği rehberi</h3><p>Sert ve yumuşak çekirdeğin hissettirdikleri, artıları ve eksileri.</p><small>6 dk okuma</small></div>
+      </a>
+      <a class="article" data-cat="ayakkabi" href="rehberler/taban-secimi/">
+        <div class="article__thumb"><img src="images/rehberler/taban.webp" alt="Koyu bir arka plan önünde tabanı görünen beyaz ve siyah spor ayakkabısı" width="1200" height="675" loading="lazy" decoding="async"><span>Ayakkabı</span></div>
+        <div class="article__body"><h3>Balıksırtı mı, omni mi? Taban seçimi</h3><p>Kort zeminine göre doğru tabanı seçmek sakatlıkları azaltır.</p><small>5 dk okuma</small></div>
+      </a>
+      <a class="article" data-cat="top" href="rehberler/padel-topu/">
+        <div class="article__thumb"><img src="images/rehberler/top.webp" alt="Üst üste duran üç padel raketi ve üzerlerinde iki sarı top" width="1200" height="675" loading="lazy" decoding="async"><span>Top</span></div>
+        <div class="article__body"><h3>Padel topu tenis topundan neden farklı?</h3><p>İç basınç, sıçrama ve topu ne zaman değiştirmen gerektiği.</p><small>4 dk okuma</small></div>
+      </a>
+      <a class="article" data-cat="aksesuar" href="rehberler/grip-ve-canta/">
+        <div class="article__thumb"><img src="images/rehberler/grip-canta.webp" alt="Mor kort zemininde bir topun üzerinde duran padel raketi, sapı ve bileklik kordonu" width="1200" height="675" loading="lazy" decoding="async"><span>Aksesuar</span></div>
+        <div class="article__body"><h3>Grip, koruyucu bant ve çanta: Küçük ama önemli</h3><p>Raketinin ömrünü uzatan ve elini rahatlatan aksesuarlar.</p><small>5 dk okuma</small></div>
+      </a>
+      <a class="article" data-cat="ayakkabi" href="rehberler/ilk-ekipman-listesi/">
+        <div class="article__thumb"><img src="images/rehberler/ekipman.webp" alt="Kortta fileye yaslanıp oturmuş, elinde padel raketiyle topla oynayan bir oyuncu" width="1200" height="675" loading="lazy" decoding="async"><span>Ayakkabı</span></div>
+        <div class="article__body"><h3>Yeni başlayanlar için ilk ekipman listesi</h3><p>İlk maçına çıkmadan önce gerçekten neye ihtiyacın var?</p><small>5 dk okuma</small></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURTS ============ -->
+<section class="shell section" id="kortlar">
+  <div class="head">
+    <div><div class="eyebrow">02 / Kortlar</div><h2>Bir sonraki maçın<br>nerede?</h2></div>
+    <p>Şehrini ve ilçeni seç; adres, çalışma saatleri ve yol tarifiyle kortları keşfet.</p>
+  </div>
+
+  <figure class="courts__photo">
+    <img src="images/kortlar/court.webp" alt="Cam duvarlarla ayrılmış, mavi zeminli kapalı padel kortları" width="1200" height="675" loading="lazy" decoding="async">
+  </figure>
+
+  <div class="toolbar">
+    <div class="tabs" id="cityTabs" role="tablist">
+      <button class="is-active" data-city="izmir" role="tab" aria-selected="true">İzmir</button>
+      <button data-city="istanbul" role="tab" aria-selected="false">İstanbul</button>
+      <button data-city="ankara" role="tab" aria-selected="false">Ankara</button>
+      <button data-city="antalya" role="tab" aria-selected="false">Antalya</button>
+    </div>
+    <div class="chips" id="courtFilter">
+      <button class="chip is-active" data-f="all">Hepsi</button>
+      <button class="chip" data-f="kapali">Kapalı kort</button>
+      <button class="chip" data-f="acik">Açık kort</button>
+    </div>
+  </div>
+  <div class="districts" id="districts" aria-label="İlçe seç"></div>
+
+  <p class="count" id="courtCount"></p>
+  <div class="courts" id="courtList"></div>
+
+  <div class="others" id="otherSpots"></div>
+  <p class="note" id="courtNote"></p>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto">
+  <div class="shell manifesto__inner">
+    <blockquote>Bu sadece bir oyun değil.<br><span>Bu, kortta başlayan bir kültür.</span></blockquote>
+    <small>PADELİZM — PADEL KÜLTÜRÜ</small>
+  </div>
+</section>
+
+<!-- ============ STORIES ============ -->
+<section class="shell section" id="hikayeler">
+  <div class="head">
+    <div><div class="eyebrow">03 / Hikâyeler</div><h2>Kortun içinden<br>hikâyeler.</h2></div>
+    <p>İlk maçın heyecanından turnuva sabahlarına; topluluktan deneyimler ve ipuçları.</p>
+  </div>
+
+  <div class="stories">
+    <article class="story story--big">
+      <div class="story__img"><img src="padel-hero.jpg" alt="" loading="lazy"></div>
+      <div class="story__body">
+        <span class="no">Geçiş · 3 dk</span>
+        <h3>Tenisten padele geçerken bilinmesi gerekenler</h3>
+        <p>Duvarlar, kısa salınım ve alttan servis: tenis alışkanlıklarından hangileri işine yarar, hangilerini bırakmalısın?</p>
+        <a class="quiet-link" href="hikayeler/tenisten-padele/">Yazıyı oku <span>→</span></a>
+      </div>
+    </article>
+    <article class="story">
+      <span class="no">İpucu · 2 dk</span>
+      <h3>Bandeja&#x27;yı smaçtan ayıran 3 detay</h3>
+      <p>Topu öldürmek değil, file önündeki pozisyonu korumak.</p>
+      <a class="quiet-link" href="hikayeler/bandeja/">Oku <span>→</span></a>
+    </article>
+    <article class="story">
+      <span class="no">Topluluk · 2 dk</span>
+      <h3>Cuma akşamı Americano&#x27;su: Bir gelenek nasıl doğar?</h3>
+      <p>Rotasyonlu eşleşmeler, yeni partnerler ve hiç bitmeyen sohbetler.</p>
+      <a class="quiet-link" href="hikayeler/americano/">Oku <span>→</span></a>
+    </article>
+    <article class="story">
+      <span class="no">Kültür · 2 dk</span>
+      <h3>Padel neden bu kadar hızlı yayılıyor?</h3>
+      <p>Kolay başlangıç, sosyal oyun ve küçük kort: Büyümenin arkasındaki sırlar.</p>
+      <a class="quiet-link" href="hikayeler/padel-neden-yayiliyor/">Oku <span>→</span></a>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section class="section section--dark" id="oyunlar">
+  <div class="shell">
+    <div class="head head--light">
+      <div><div class="eyebrow">04 / Oyun</div><h2 lang="en">Dink Dink.</h2></div>
+      <p>Top raketin tatlı noktasından geçerken vur. Her isabetli vuruşta oyun hızlanır, üç kaçırışta set biter.</p>
+    </div>
+
+    <div class="game">
+      <div class="game__hud">
+        <div><small>Skor</small><b id="gScore">0</b></div>
+        <div><small>Seri</small><b id="gStreak">0</b></div>
+        <div><small>Can</small><b id="gLives">●●●</b></div>
+        <div><small>Rekor</small><b id="gBest">0</b></div>
+      </div>
+      <div class="game__stage" id="gStage" tabindex="0" aria-label="Oyun alanı. Vurmak için boşluk tuşuna basın veya dokunun.">
+        <div class="game__track">
+          <div class="game__zone" id="gZone"><i></i></div>
+          <div class="game__ball" id="gBall"></div>
+        </div>
+        <div class="game__msg" id="gMsg">
+          <b>Hazır mısın?</b>
+          <span>Vurmak için <kbd>Boşluk</kbd> tuşuna bas ya da alana dokun.</span>
+          <button class="button" id="gStart">Oyuna Başla</button>
+        </div>
+        <div class="game__pop" id="gPop"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="shell section" id="bulten">
+  <div class="news">
+    <div>
+      <div class="eyebrow">Çok yakında yayında</div>
+      <h2>İlk duyan sen ol.</h2>
+      <p>Yeni rehberler, kort notları ve oyunlar yayına girdiğinde haber verelim. Ayda en fazla iki e-posta, spam yok.</p>
+    </div>
+    <form class="news__form" id="newsForm" novalidate>
+      <label for="nEmail" class="sr">E-posta adresin</label>
+      <input id="nEmail" type="email" placeholder="E-posta adresin" required>
+      <button class="button" type="submit">Haber Ver <span aria-hidden="true">↗</span></button>
+      <p class="news__msg" id="newsMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="shell footer__inner">
+    <div class="footer__brand"><i></i>PADELİZM</div>
+    <nav aria-label="Alt menü">
+      <a href="#ekipman">Ekipman</a><a href="#kortlar">Kortlar</a><a href="#hikayeler">Hikâyeler</a><a href="#oyunlar">Oyunlar</a>
+    </nav>
+    <p>© <span id="year">2026</span> Padelizm. Kortun ritmini yakala.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
