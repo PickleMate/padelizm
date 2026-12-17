@@ -100,17 +100,24 @@
       `<rect x="52" y="116" width="16" height="50" rx="4" fill="#25231F"/>
        <path d="${s.path}" fill="#25231F"/>
        <path d="${s.path}" fill="none" stroke="#E7652B" stroke-width="4"/>${holes.join("")}`;
-    // TODO: satış ortaklığı (affiliate) linkleri hazır olunca url alanını kendi linklerinle değiştir
+    // Affiliate linkleri ayarlar.js > finder içinden gelir; boşsa Google Alışveriş araması
+    const P = window.Padelizm || {};
+    let anyAff = false;
     $("#resultPicks").innerHTML = s.picks.map(p => {
-      const url = p.url || "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(p.b + " " + p.m + " padel raketi");
-      return `<a class="pick" href="${url}" target="_blank" rel="noopener">
+      const aff = P.finderUrl ? P.finderUrl(p.b, p.m) : "";
+      if (aff) anyAff = true;
+      const url = aff || "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(p.b + " " + p.m + " padel raketi");
+      return `<a class="pick" href="${url}" target="_blank" rel="${aff ? "sponsored noopener" : "noopener"}"${aff ? ' data-aff="1"' : ""}>
         <span class="pick__brand" lang="en">${p.b}</span>
         <b class="pick__model">${p.m}</b>
         <span class="pick__desc">${p.d}</span>
         <span class="pick__cta">Fiyatları gör <i>↗</i></span>
       </a>`;
     }).join("");
+    const affNote = $("#picksAff");
+    if (affNote) { affNote.hidden = !anyAff; affNote.textContent = anyAff ? P.DISCLOSURE : ""; }
     $("#finderResult").hidden = false;
+    if (P.track) P.track("raket_testi_sonuc", { sekil: key });
   }
   $("#finderReset").addEventListener("click", () => {
     answers.length = 0; $("#finderResult").hidden = true; showQ(0);
@@ -350,9 +357,14 @@
     e.preventDefault();
     const inp = $("#nEmail"), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim());
     inp.classList.toggle("is-invalid", !ok);
-    // TODO: e-posta adresini bülten servisine gönderin
-    $("#newsMsg").textContent = ok ? "Teşekkürler! Yayına geçtiğimizde ilk sana haber vereceğiz." : "Lütfen geçerli bir e-posta adresi yaz.";
-    if (ok) inp.value = "";
+    if (!ok) { $("#newsMsg").textContent = "Lütfen geçerli bir e-posta adresi yaz."; return; }
+    const btn = e.target.querySelector("button"), email = inp.value.trim();
+    btn.disabled = true;
+    const P = window.Padelizm || {};
+    (P.subscribe ? P.subscribe(email) : Promise.resolve(false))
+      .then(() => { $("#newsMsg").textContent = "Teşekkürler! Yayına geçtiğimizde ilk sana haber vereceğiz."; inp.value = ""; })
+      .catch(() => { $("#newsMsg").textContent = "Bir sorun oldu, lütfen biraz sonra tekrar dene."; })
+      .finally(() => { btn.disabled = false; });
   });
 
   $("#year").textContent = new Date().getFullYear();
