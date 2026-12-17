@@ -9,7 +9,7 @@ window.PADELIZM = {
   /* 1) ZİYARETÇİ ÖLÇÜMÜ — Google Analytics 4
      analytics.google.com > Yönetici > Veri akışları > Web
      "Ölçüm kimliği" (G-XXXXXXXXXX) buraya. */
-  ga4: "",
+  ga4: "G-N7MNFJ0868",
 
   /* 2) BÜLTEN — e-posta adreslerinin gideceği servis
      endpoint : formun gönderileceği adres
