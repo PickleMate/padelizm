@@ -321,7 +321,7 @@ kbd { font: 700 11px var(--display); background: rgba(246,242,233,.1); border: 1
 .footer__inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 .footer__brand { font: 900 16px var(--display); letter-spacing: .14em; }
 .footer__brand i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); margin-right: 7px; vertical-align: 3px; }
-.footer nav { display: flex; gap: 22px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .footer nav a:hover { color: var(--orange); }
 .footer p { color: var(--muted); font-size: 11px; }
 
