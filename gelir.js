@@ -120,6 +120,7 @@
     if (!n.endpoint || !n.emailField) return Promise.resolve(false);
     const body = new URLSearchParams();
     body.append(n.emailField, email);
+    if (/mailerlite\.com/.test(n.endpoint)) { body.append("ml-submit", "1"); body.append("anticsrf", "true"); }
     // no-cors: servis cevabını okuyamayız ama kayıt gider (MailerLite ve Google Form ile çalışır)
     return fetch(n.endpoint, { method: "POST", mode: "no-cors", body })
       .then(() => { track("bulten_kayit"); return true; });

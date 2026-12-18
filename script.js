@@ -358,11 +358,13 @@
     const inp = $("#nEmail"), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim());
     inp.classList.toggle("is-invalid", !ok);
     if (!ok) { $("#newsMsg").textContent = "Lütfen geçerli bir e-posta adresi yaz."; return; }
+    const consent = $("#nConsent");
+    if (consent && !consent.checked) { $("#newsMsg").textContent = "Devam etmek için e-posta onay kutusunu işaretlemelisin."; consent.focus(); return; }
     const btn = e.target.querySelector("button"), email = inp.value.trim();
     btn.disabled = true;
     const P = window.Padelizm || {};
     (P.subscribe ? P.subscribe(email) : Promise.resolve(false))
-      .then(() => { $("#newsMsg").textContent = "Teşekkürler! Yayına geçtiğimizde ilk sana haber vereceğiz."; inp.value = ""; })
+      .then(() => { $("#newsMsg").textContent = "Neredeyse tamam! Gelen kutuna bir onay e-postası gönderdik; kaydını tamamlamak için içindeki bağlantıya tıkla."; inp.value = ""; if (consent) consent.checked = false; })
       .catch(() => { $("#newsMsg").textContent = "Bir sorun oldu, lütfen biraz sonra tekrar dene."; })
       .finally(() => { btn.disabled = false; });
   });
