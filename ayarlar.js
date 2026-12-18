@@ -24,7 +24,17 @@ window.PADELIZM = {
      Boşken form eskisi gibi sadece teşekkür mesajı gösterir. */
   newsletter: { endpoint: "https://assets.mailerlite.com/jsonp/2875792/forms/207176899343942739/subscribe", emailField: "fields[email]" },
 
-  /* 3) SATIŞ ORTAKLIĞI (affiliate) LİNKLERİ
+  /* 3) ÖNE ÇIKAN KULÜPLER (ücretli listeleme)
+     Kort rehberindeki kulüp adını birebir yaz. Kulüp listenin başına
+     çıkar, vurgulu görünür ve "Sponsorlu" etiketi alır (yasal zorunluluk).
+     link: rezervasyon ya da kulüp sitesi (isteğe bağlı)
+     Örnek:
+       "Orange Padel Club Westpark": { link: "https://..." },
+  */
+  featured: {
+  },
+
+  /* 4) SATIŞ ORTAKLIĞI (affiliate) LİNKLERİ
      Raket testi (ana sayfa): "Marka Model" -> senin affiliate linkin.
      Boş bırakılan modeller Google Alışveriş aramasına gider. */
   finder: {

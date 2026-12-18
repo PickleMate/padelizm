@@ -217,19 +217,23 @@
 
   function renderCourts() {
     const src = COURTS[courtState.city];
-    const list = src.filter(c => (courtState.d === "all" || c.d === courtState.d) && typeOk(c));
+    const FEAT = (window.PADELIZM && window.PADELIZM.featured) || {};
+    const isFeat = c => Object.prototype.hasOwnProperty.call(FEAT, c.n);
+    const featLink = c => { const u = (FEAT[c.n] || {}).link; return /^https:\/\//.test(u || "") ? u : ""; };
+    const list = src.filter(c => (courtState.d === "all" || c.d === courtState.d) && typeOk(c))
+      .sort((a, b) => isFeat(b) - isFeat(a));
     const others = (OTHERS[courtState.city] || []).filter(o => courtState.d === "all" || o.d === courtState.d);
 
     if (!src.length) {
       $("#courtCount").textContent = "";
-      $("#courtList").innerHTML = `<div class="soon"><span class="no">Çok yakında</span><h3>${CITY[courtState.city]} kort rehberi hazırlanıyor.</h3><p>Bu şehirdeki kulüpleri derliyoruz. Yayına girdiğinde haber almak için bültene katıl.</p><a class="button button--sm" href="#bulten">Haber Ver ↗</a></div>`;
+      $("#courtList").innerHTML = `<div class="soon"><span class="no">Çok yakında</span><h3>${CITY[courtState.city]} kort rehberi hazırlanıyor.</h3><p>Bu şehirdeki kulüpleri derliyoruz. Yayına girdiğinde haber almak için bültene katıl.</p><a class="button button--sm" href="#bulten">Bültene Katıl ↗</a></div>`;
       $("#otherSpots").innerHTML = ""; $("#courtNote").textContent = "";
       return;
     }
 
     $("#courtCount").textContent = `${list.length} kulüp listeleniyor`;
     $("#courtList").innerHTML = list.length ? list.map((c, i) => `
-      <article class="court" style="animation-delay:${Math.min(i, 8) * 50}ms">
+      <article class="court${isFeat(c) ? " court--one" : ""}" style="animation-delay:${Math.min(i, 8) * 50}ms">${isFeat(c) ? '<span class="court__ad">Sponsorlu</span>' : ""}
         <div class="court__top">
           <div><span class="court__district">${esc(c.d)}</span><h3>${esc(c.n)}</h3></div>
           <div class="score" title="Google puanı">${c.r.toFixed(1)}<small>/5</small></div>
@@ -240,7 +244,7 @@
           <div><dt>Adres</dt><dd>${esc(c.addr)}</dd></div>
           <div><dt>Saatler</dt><dd>${c.h ? esc(c.h) : '<em>Doğrulanamadı · gitmeden önce teyit edin</em>'}</dd></div>
         </dl>
-        <a class="quiet-link court__map" href="${mapUrl(c)}" target="_blank" rel="noopener">Yol tarifi <span>↗</span></a>
+        <div class="court__links"><a class="quiet-link court__map" href="${mapUrl(c)}" target="_blank" rel="noopener">Yol tarifi <span>↗</span></a>${featLink(c) ? `<a class="button button--sm" href="${esc(featLink(c))}" target="_blank" rel="sponsored noopener" data-aff="1">Rezervasyon <span>↗</span></a>` : ""}</div>
       </article>`).join("")
       : others.length && courtState.f === "all" ? `<p class="empty">Bu ilçe için ayrıntılı kulüp kaydı henüz yok; aşağıdaki noktalara göz at.</p>` : `<p class="empty">Bu filtreye uygun kulüp bulunamadı.${courtState.f !== "all" ? " Kort tipi bilgisi tüm kulüpler için henüz eklenmedi; “Hepsi” seçeneğini deneyin." : ""}</p>`;
 

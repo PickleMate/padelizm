@@ -424,3 +424,12 @@ a.story:hover h3 { color: var(--orange-text); }
 .news__consent { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.6; color: var(--muted); cursor: pointer; }
 .news__consent input { min-height: 0 !important; width: 16px; height: 16px; margin: 3px 0 0; padding: 0; accent-color: var(--orange); flex: none; }
 .news__consent a { text-decoration: underline; }
+
+/* ---------- Öne çıkan kulüp ---------- */
+.court { position: relative; }
+.court--one { border: 2px solid var(--orange); background: #fff; }
+.court--one:hover { border-color: var(--orange-dark); }
+.court__ad { position: absolute; top: -1px; right: 18px; transform: translateY(-50%); background: var(--orange); color: #fff; font: 800 10px var(--display); letter-spacing: .14em; text-transform: uppercase; padding: 4px 8px; border-radius: 2px; }
+.court__links { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.court-cta { margin-top: 26px; padding: 18px 22px; background: var(--sand); font-size: 14px; color: var(--body); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.court-cta a { font-weight: 800; color: var(--orange-text); }
