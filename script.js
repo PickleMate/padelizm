@@ -365,7 +365,7 @@
     const P = window.Padelizm || {};
     (P.subscribe ? P.subscribe(email) : Promise.resolve(false))
       .then(() => { $("#newsMsg").textContent = "Neredeyse tamam! Gelen kutuna bir onay e-postası gönderdik; kaydını tamamlamak için içindeki bağlantıya tıkla."; inp.value = ""; if (consent) consent.checked = false; })
-      .catch(() => { $("#newsMsg").textContent = "Bir sorun oldu, lütfen biraz sonra tekrar dene."; })
+      .catch(err => { console.error("Bülten kaydı başarısız:", err); $("#newsMsg").textContent = /email/i.test(String(err && err.message)) ? "Bu e-posta adresi kabul edilmedi, lütfen kontrol et." : "Bir sorun oldu, lütfen biraz sonra tekrar dene."; })
       .finally(() => { btn.disabled = false; });
   });
 
