@@ -121,7 +121,16 @@
     const body = new URLSearchParams();
     body.append(n.emailField, email);
     if (/mailerlite\.com/.test(n.endpoint)) { body.append("ml-submit", "1"); body.append("anticsrf", "true"); }
-    // no-cors: servis cevabını okuyamayız ama kayıt gider (MailerLite ve Google Form ile çalışır)
+    // MailerLite CORS'a izin veriyor: cevabı okuyup hatayı ziyaretçiye gösteriyoruz.
+    // Google Form CORS vermez; onun için no-cors ile gönderip başarılı sayıyoruz.
+    if (/mailerlite\.com/.test(n.endpoint)) {
+      return fetch(n.endpoint, { method: "POST", body, redirect: "error" })
+        .then(r => r.json())
+        .then(j => {
+          if (!j || !j.success) throw new Error((j && j.errors && JSON.stringify(j.errors)) || "MailerLite hatası");
+          track("bulten_kayit"); return true;
+        });
+    }
     return fetch(n.endpoint, { method: "POST", mode: "no-cors", body })
       .then(() => { track("bulten_kayit"); return true; });
   };
