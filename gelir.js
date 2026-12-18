@@ -28,8 +28,8 @@
     window.gtag("config", C.ga4);
   };
   // Gizlilik sayfasına göreli yol (ana sayfa ya da iki seviye alt klasör)
-  const root = document.querySelector('link[rel="stylesheet"][href$="styles.css"]');
-  const base = root ? root.getAttribute("href").replace(/styles\.css$/, "") : "";
+  const root = document.querySelector('link[rel="stylesheet"][href*="styles.css"]');
+  const base = root ? root.getAttribute("href").replace(/styles\.css(\?.*)?$/, "") : "";
   const showBanner = () => {
     if (document.getElementById("cerez")) return;
     const box = document.createElement("div");
