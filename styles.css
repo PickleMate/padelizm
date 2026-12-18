@@ -168,6 +168,7 @@ h1 .accent::after { content: ""; position: absolute; left: 2px; right: 0; height
 .rehber__head h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -.06em; margin: 18px 0 34px; }
 .rehber__hero { aspect-ratio: 16 / 9; border-radius: 4px; box-shadow: 0 28px 70px rgba(55,45,32,.14); margin-bottom: 56px; }
 .rehber__layout { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 64px; }
+.rehber__layout--tek { grid-template-columns: minmax(0, 720px); }
 .rehber__toc { position: sticky; top: 110px; align-self: start; font-size: 13px; }
 .rehber__toc b { display: block; font: 800 11px var(--display); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
 .rehber__toc ol { list-style: none; counter-reset: toc; padding: 0; margin: 0; display: grid; gap: 10px; border-left: 1px solid var(--line); }
@@ -420,3 +421,6 @@ a.story:hover h3 { color: var(--orange-text); }
 .cerez__btns { display: flex; align-items: center; gap: 16px; }
 .cerez .quiet-link { color: var(--taupe); }
 .cerez .quiet-link:hover { color: var(--ivory); }
+.news__consent { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 12px; line-height: 1.6; color: var(--muted); cursor: pointer; }
+.news__consent input { min-height: 0 !important; width: 16px; height: 16px; margin: 3px 0 0; padding: 0; accent-color: var(--orange); flex: none; }
+.news__consent a { text-decoration: underline; }

@@ -15,12 +15,12 @@ window.PADELIZM = {
      endpoint : formun gönderileceği adres
      emailField: e-posta alanının adı
      Örnekler:
-       MailerLite  -> endpoint: "https://assets.mailerlite.com/jsonp/HESAP_ID/forms/FORM_ID/subscribe",
+       MailerLite  -> endpoint: "https://dashboard.mailerlite.com/jsonp/HESAP_ID/forms/FORM_ID/subscribe",
                       emailField: "fields[email]"
        Google Form -> endpoint: "https://docs.google.com/forms/d/e/FORM_ID/formResponse",
                       emailField: "entry.123456789"
      Boşken form eskisi gibi sadece teşekkür mesajı gösterir. */
-  newsletter: { endpoint: "", emailField: "" },
+  newsletter: { endpoint: "https://dashboard.mailerlite.com/jsonp/2875792/forms/207176899343942739/subscribe", emailField: "fields[email]" },
 
   /* 3) SATIŞ ORTAKLIĞI (affiliate) LİNKLERİ
      Raket testi (ana sayfa): "Marka Model" -> senin affiliate linkin.
