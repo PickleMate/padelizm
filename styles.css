@@ -329,6 +329,24 @@ kbd { font: 700 11px var(--display); background: rgba(246,242,233,.1); border: 1
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
 
+/* ---------- Şehir sayfası (padel-izmir) ---------- */
+.ilce-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; }
+.rehber__body .ilce-nav a { text-decoration: none; color: var(--charcoal); border: 1px solid var(--line); padding: 8px 12px; font-size: 13px; font-weight: 700; border-radius: 2px; transition: border-color .2s, background .2s; }
+.rehber__body .ilce-nav a:hover { border-color: var(--charcoal); background: #fff; }
+.ilce-nav span { color: var(--orange-text); margin-left: 4px; }
+.ilceler { margin: 20px 0 10px; }
+.ilce { padding-top: 46px; scroll-margin-top: 90px; }
+.ilce h2 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 800; letter-spacing: -.045em; line-height: 1.2; margin: 0 0 18px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.ilce h2 small { font: 700 12px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ilce .courts { min-height: 0; }
+.ilce .court { animation: none; }
+.ilce .others { margin-top: 18px; }
+.rehber__body .kaynak-not { font-size: 14px; line-height: 1.65; color: var(--muted); }
+.sss { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.sss__item { border-bottom: 1px solid var(--line); padding: 4px 0; }
+.sss__item summary { cursor: pointer; padding: 14px 0; font-weight: 700; color: var(--charcoal); list-style-position: outside; }
+.sss__item p { margin: 0 0 16px; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .pillars { grid-template-columns: repeat(2, 1fr); }
