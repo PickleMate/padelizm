@@ -64,6 +64,8 @@ p { margin: 0; }
 .header__inner { height: 84px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font: 900 26px/1 var(--display); letter-spacing: .13em; }
 .brand__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--orange); }
+.brand__logo { display: block; height: 38px; width: auto; }
+.footer__brand img { display: block; height: 26px; width: auto; }
 .nav { display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 600; }
 .nav a:not(.button) { color: var(--muted); transition: color .2s; position: relative; }
 .nav a:not(.button):hover, .nav a.is-current { color: var(--charcoal); }
@@ -385,6 +387,7 @@ kbd { font: 700 11px var(--display); background: rgba(246,242,233,.1); border: 1
   .nav { inset: 72px 0 auto 0; padding: 8px 19px 20px; }
   .brand { font-size: 21px; gap: 9px; }
   .brand__dot { width: 9px; height: 9px; }
+  .brand__logo { height: 30px; }
   .hero { padding: 48px 0 52px; }
   h1 { font-size: clamp(46px, 13vw, 66px); margin-top: 22px; }
   .intro { font-size: 15px; line-height: 1.8; margin-top: 30px; }
