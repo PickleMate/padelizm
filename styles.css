@@ -245,7 +245,10 @@ h1 .accent::after { content: ""; position: absolute; left: 2px; right: 0; height
 .court__meta dt { color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 10px; padding-top: 2px; }
 .court__meta dd { margin: 0; }
 .court__meta em { color: var(--orange-text); font-style: normal; }
-.court__map { align-self: flex-start; }
+.court__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.court__actions a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--taupe); border-radius: 3px; font-size: 12px; font-weight: 700; transition: border-color .2s, background .2s; }
+.court__actions a:hover { border-color: var(--charcoal); background: var(--sand); }
+.court__actions a:first-child { background: var(--charcoal); border-color: var(--charcoal); color: var(--ivory); }
 .soon { grid-column: 1 / -1; background: var(--sand); padding: 44px; display: grid; gap: 12px; justify-items: start; }
 .soon h3 { font-weight: 800; font-size: 26px; letter-spacing: -.045em; }
 .soon p { color: var(--muted); font-size: 14px; max-width: 460px; line-height: 1.7; }
@@ -349,6 +352,18 @@ kbd { font: 700 11px var(--display); background: rgba(246,242,233,.1); border: 1
 .sss__item summary { cursor: pointer; padding: 14px 0; font-weight: 700; color: var(--charcoal); list-style-position: outside; }
 .sss__item p { margin: 0 0 16px; }
 
+.kort-filtre { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 34px 0 0; }
+.kort-filtre .count { margin: 0; }
+.ilce[hidden], .ilce .court[hidden], .ilce .others[hidden] { display: none; }
+.fiyat { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; line-height: 1.5; }
+.fiyat th, .fiyat td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.fiyat thead th { font: 800 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fiyat td { white-space: nowrap; }
+.fiyat small { display: block; color: var(--muted); font-weight: 400; }
+.saha { margin: 24px 0 30px; }
+.saha svg { display: block; width: 100%; height: auto; }
+.saha figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .pillars { grid-template-columns: repeat(2, 1fr); }
@@ -382,6 +397,7 @@ kbd { font: 700 11px var(--display); background: rgba(246,242,233,.1); border: 1
   .story__body { padding: 30px 26px; }
 }
 @media (max-width: 560px) {
+  .saha svg text { font-size: 21px; }
   .shell { width: min(100% - 38px, 1160px); }
   .header__inner { height: 72px; }
   .nav { inset: 72px 0 auto 0; padding: 8px 19px 20px; }
