@@ -141,31 +141,38 @@
     izmir: [
       { n: "Orange Padel Club Westpark", d: "Bayraklı", r: 4.9, cat: "Spor kulübü", t: "kapali",
         addr: "Refik Şevket İnce Mah., 2148. Sk. No:9/4, Bayraklı/İzmir", h: "Her gün 08:00 – 00:00",
-        info: "Westpark Outlet bünyesinde, kapalı kortlu kapsamlı bir padel kulübü." },
+        info: "Westpark Outlet bünyesinde 7 kapalı kort; soyunma odası, duş ve kafe var.",
+        p: "Kişi başı 900 TL / saat", web: "https://www.orangepadel.club/rezervasyon" },
       { n: "Parla Padel Fabrika", d: "Bornova", r: 4.5, cat: "Padel kulübü", t: null,
         addr: "Kazımdirik Mah., Sanayi Cd. No:23, Bornova/İzmir", h: "Her gün 07:00 – 23:30",
         info: "Bornova Kazımdirik'te merkezi konumda bir tesis." },
       { n: "Padel Zone Social Club", d: "Karşıyaka", r: 4.6, cat: "Spor kulübü", t: "acik",
         addr: "Yalı Mah., 6496. Sk., Karşıyaka/İzmir", h: "Her gün 08:00 – 00:00",
         info: "Aydınlatmalı açık kortlar ve sosyal alanlar; ulaşımı kolay bir noktada." },
+      { n: "Bostanlı Padel Kortları", d: "Karşıyaka", r: null, cat: "Belediye tesisi", t: "acik",
+        addr: "Bostanlı, Yasemin Kafe yanı, Karşıyaka/İzmir", h: "Her gün 08:00 – 22:00",
+        info: "Büyükşehir Belediyesi'nin 20 Aralık 2026'da açtığı 2 aydınlatmalı kort.",
+        p: "Kişi başı 200 TL / saat", tel: "0232 294 21 72", web: "https://spor.izmir.bel.tr" },
       { n: "Area Padel Club", d: "Çiğli", r: 5.0, cat: "Padel kulübü", t: null,
         addr: "Atatürk OSB, 10015. Sk. No:10, Çiğli/İzmir", h: "Her gün 07:00 – 00:00",
         info: "Atatürk Organize Sanayi Bölgesi içinde hizmet veriyor." },
       { n: "Campus Padel & Pickleball Club", d: "Buca", r: 4.9, cat: "Spor kulübü", t: null,
         addr: "Aydoğdu Mah., 1267/1 Sk. No:4, Buca/İzmir", h: "Pzt 09:00 – 22:30 · Sal–Paz 09:00 – 23:30",
-        info: "Padel ve pickleball kortları bir arada." },
+        info: "Tınaztepe Üniversitesi kampüsünde; padel ve pickleball kortları bir arada." },
       { n: "Pine Padel Club", d: "Buca", r: 4.9, cat: "Padel kulübü", t: "ikisi",
         addr: "Zafer Mah., Atatürk Cd. No:196, Buca/İzmir", h: "Her gün 07:00 – 00:00",
-        info: "Kaynaklar yolunda doğayla iç içe; açık ve kapalı kort seçenekleri var." },
+        info: "Kaynaklar yolunda doğayla iç içe; açık ve kapalı kort seçenekleri var.",
+        tel: "0551 272 87 77" },
       { n: "Padel Empire Sports Club", d: "Güzelbahçe", r: 4.9, cat: "Spor kulübü", t: null,
         addr: "Kahramandere Mah., 747. Sk. No:26, Güzelbahçe/İzmir", h: "Her gün 07:00 – 23:00",
         info: "Kahramandere'de modern bir raket sporları kulübü." },
       { n: "Mavi Ege Tennis & Padel", d: "Güzelbahçe", r: 4.5, cat: "Spor tesisi", t: null,
         addr: "Kahramandere Mah., 747. Sk. No:29, Güzelbahçe/İzmir", h: null,
         info: "Tenis ve padel kortlarıyla hizmet veren bir tesis." },
-      { n: "Orange Padel Club Urla", d: "Urla", r: 4.6, cat: "Spor kulübü", t: null,
-        addr: "Atatürk Mah., 2190. Sk. No:2A, Urla/İzmir", h: "Her gün 06:00 – 02:00",
-        info: "Urla sahil hattındaki şube." },
+      { n: "Orange Padel Club Urla", d: "Urla", r: 4.6, cat: "Spor kulübü", t: "acik",
+        addr: "Atatürk Mah., 2190. Sk. No:2A, Urla/İzmir", h: "Her gün 08:00 – 00:00",
+        info: "Göztepe Yelken tesislerinde, denize yakın 3 açık kort.",
+        p: "Kişi başı 750 TL / saat", web: "https://www.orangepadel.club/rezervasyon" },
       { n: "Urlamor Padel Club", d: "Urla", r: 5.0, cat: "Padel kulübü", t: null,
         addr: "Şavkar, Sefa Sk. No:13, Urla/İzmir", h: "Her gün 07:00 – 02:00",
         info: "Gece geç saatlere kadar açık." },
@@ -193,7 +200,7 @@
       { n: "Mistral Carrera Fitness & Spa", d: "Bayraklı", txt: "Açık padel kortu" },
       { n: "CNC Padel", d: "Karşıyaka", txt: "Mavişehir" },
       { n: "Swiss Padel", d: "Konak", txt: "Swissôtel Büyük Efes, Alsancak · dışarıdan katılıma açık" },
-      { n: "Alaçatı Padel Club", d: "Çeşme", txt: "Alaçatı" },
+      { n: "Alaçatı Padel Club", d: "Çeşme", txt: "Alaçatı · açık kortlar" },
       { n: "Tiebreakers Tennis & Padel Club", d: "Çeşme", txt: "Tenis & padel" },
       { n: "Prime Padel @ OM Paparazzi", d: "Çeşme", txt: "Yaz sezonunda aktif" },
       { n: "Hiddenbay Teos Hotel", d: "Seferihisar", txt: "Sığacık · otel bünyesinde açık kort" }
@@ -232,15 +239,20 @@
       <article class="court" style="animation-delay:${Math.min(i, 8) * 50}ms">
         <div class="court__top">
           <div><span class="court__district">${esc(c.d)}</span><h3>${esc(c.n)}</h3></div>
-          <div class="score" title="Google puanı">${c.r.toFixed(1)}<small>/5</small></div>
+          ${c.r ? `<div class="score" title="Google puanı">${c.r.toFixed(1)}<small>/5</small></div>` : ""}
         </div>
         <div class="tags"><span>${esc(c.cat)}</span>${c.t ? `<span class="tag--hl">${TYPE[c.t]}</span>` : ""}</div>
         <p class="court__info">${esc(c.info)}</p>
         <dl class="court__meta">
           <div><dt>Adres</dt><dd>${esc(c.addr)}</dd></div>
           <div><dt>Saatler</dt><dd>${c.h ? esc(c.h) : '<em>Doğrulanamadı · gitmeden önce teyit edin</em>'}</dd></div>
+          ${c.p ? `<div><dt>Fiyat</dt><dd>${esc(c.p)}</dd></div>` : ""}
         </dl>
-        <a class="quiet-link court__map" href="${mapUrl(c)}" target="_blank" rel="noopener">Yol tarifi <span>↗</span></a>
+        <div class="court__actions">
+          <a href="${mapUrl(c)}" target="_blank" rel="noopener">Yol tarifi</a>
+          ${c.web ? `<a href="${c.web}" target="_blank" rel="noopener">Rezervasyon</a>` : ""}
+          ${c.tel ? `<a href="tel:+90${c.tel.replace(/\D/g, "").slice(1)}">Ara: ${esc(c.tel)}</a>` : ""}
+        </div>
       </article>`).join("")
       : others.length && courtState.f === "all" ? `<p class="empty">Bu ilçe için ayrıntılı kulüp kaydı henüz yok; aşağıdaki noktalara göz at.</p>` : `<p class="empty">Bu filtreye uygun kulüp bulunamadı.${courtState.f !== "all" ? " Kort tipi bilgisi tüm kulüpler için henüz eklenmedi; “Hepsi” seçeneğini deneyin." : ""}</p>`;
 
